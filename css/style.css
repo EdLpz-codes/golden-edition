@@ -816,3 +816,160 @@ footer p {
 	}
 }
 
+/* Catalog page(list.html) */
+
+.products-grid-section {
+	width: 90%;
+	max-width: 1200px;
+	margin: 40px auto 60px;
+}
+
+.products-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 25px;
+}
+
+.product-card {
+	display: flex;
+	flex-direction: column;
+	background-color: #ffffff;
+	border: 1px solid #d8e2d9;
+	border-radius: 15px;
+	overflow: hidden;
+	transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.product-card:hover {
+	box-shadow: 0 5px 18px rgba(0, 0, 0, 0.10);
+	transform: translateY(-5px);
+}
+
+.card-img {
+	position: relative;
+	background-color: #eaf2eb;
+}
+
+.card-img img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 2 / 3;
+	object-fit: cover;
+}
+
+.badge {
+	position: absolute;
+	top: 12px;
+	left: 12px;
+	background-color: #145a32;
+	color: #ffffff;
+	font-size: 12px;
+	font-weight: bold;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	padding: 5px 10px;
+	border-radius: 20px;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.20);
+}
+
+/* One colour per category */
+
+.badge.cooking { background-color: #b5562b; }
+.badge.economy { background-color: #2f5d8a; }
+.badge.fashion { background-color: #a23b72; }
+.badge.travel { background-color: #1f7a8c; }
+.badge.biography { background-color: #6b4f2a; }
+.badge.comedy { background-color: #d4af37; color: #1f2937; }
+.badge.horror { background-color: #7a1f1f; }
+.badge.romance { background-color: #b03a5b; }
+.badge.science-fiction { background-color: #3d3a8c; }
+
+.card-content {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	padding: 18px;
+}
+
+.card-content h3 {
+	color: #145a32;
+	font-size: 19px;
+	line-height: 1.3;
+	margin: 0 0 8px;
+}
+
+.card-content .meta {
+	color: #536158;
+	font-size: 14px;
+	line-height: 1.4;
+	margin: 0 0 4px;
+}
+
+.card-content .price {
+	margin: 8px 0;
+}
+
+.card-content .price strong {
+	color: #145a32;
+	font-size: 22px;
+}
+
+.add-to-cart {
+	background-color: #d4af37;
+	color: #1f2937;
+	border: none;
+	border-radius: 8px;
+	padding: 12px;
+	width: 100%;
+	margin-top: auto;
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: bold;
+	cursor: pointer;
+	transition: background-color 0.3s ease;
+}
+
+.card-content .meta:last-of-type {
+	margin-bottom: 16px;
+}
+
+.add-to-cart:hover, .add-to-cart:focus-visible {
+	background-color: #b8962e;
+}
+
+@media (max-width: 600px) {
+
+	.products-grid-section {
+		width: 95%;
+		margin-top: 25px;
+	}
+
+	.products-grid {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 12px;
+	}
+
+	.card-content {
+		padding: 12px;
+	}
+
+	.card-content h3 {
+		font-size: 16px;
+	}
+
+	.card-content .meta {
+		font-size: 12px;
+	}
+
+	.card-content .price strong {
+		font-size: 18px;
+	}
+
+	.badge {
+		top: 8px;
+		left: 8px;
+		font-size: 10px;
+		padding: 4px 8px;
+	}
+}
+
