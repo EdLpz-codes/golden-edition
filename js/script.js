@@ -131,6 +131,34 @@ addToCartButtons.forEach(function(button) {
 
 		updateCart();
 
+		const productCard = button.closest(
+    ".product-card, .gift-card, .subscription-card"
+		);
+
+		const productImage = productCard
+   
+    ? productCard.querySelector("img")
+   
+    : null;
+
+		const toastImage = document.getElementById("toast-image");
+
+		if (toastImage) {
+
+    if (productImage) {
+   
+        toastImage.src = productImage.src;
+        toastImage.hidden = false;
+   
+    } else {
+   
+        toastImage.hidden = true;
+   
+    }
+
+}
+		showCartToast(name);
+
 		console.log(cart);
 
 	});
@@ -198,5 +226,222 @@ if (clearCart) {
 if (cartItems && cartCount && cartTotal) {
 
 	updateCart();
+
+}
+
+// Search and product filters // 
+
+const searchInput = document.getElementById("search-input");
+const productType = document.getElementById("product-type");
+const productCategory = document.getElementById("product-category");
+const resetFilters = document.getElementById("reset-filters");
+const searchResults = document.getElementById("search-results");
+const products = document.querySelectorAll(".product-card");
+
+// Product category
+
+const magazineCategories = [
+  "Cooking", "Economy", "Fashion", "Travel"
+];
+
+const bookCategories = [
+  "Biography", "Comedy", "Horror", "Romance", "Science Fiction"
+];
+
+// Update categories
+
+function updateCategories() {
+
+  const selectedType = productType.value;
+
+  let categories = [];
+
+  productCategory.innerHTML = 
+  
+  '<option value= "all">All categories</option>';
+
+  if (selectedType === "magazines") {
+
+    categories = magazineCategories;
+
+  } else if (selectedType === "books" || selectedType === "audiobooks") {
+
+    categories = bookCategories;
+
+  } else {
+
+    categories = magazineCategories.concat(bookCategories);
+
+  }
+
+  categories.forEach(function(category) {
+
+    const option = document.createElement("option");
+
+    option.value = category.toLowerCase().replace(" ", "-");
+
+    option.textContent = category;
+
+    productCategory.appendChild(option);
+
+  });
+
+}
+
+// Filter products
+
+function filterProducts () {
+
+  const searchText = searchInput.value.toLowerCase().trim();
+
+  const selectedType = productType.value;
+
+  const selectedCategory = productCategory.value;
+
+  let visibleProducts = 0;
+
+  products.forEach(function(product) {
+
+    const title = product.querySelector("h3").textContent.toLowerCase();
+
+    const type = product.dataset.type.toLowerCase();
+
+    const category = product.dataset.category.toLowerCase();
+
+    const matchesSearch = title.includes(searchText);
+
+    const matchesType = selectedType === "all" || type === selectedType;
+
+    const matchesCategory = selectedCategory === "all" || category === selectedCategory;
+
+    if (matchesSearch && matchesType && matchesCategory) {
+
+      product.style.display = "";
+
+      visibleProducts++;
+
+    } else {
+
+      product.style.display = "none";
+
+    }
+
+  });
+
+    if (visibleProducts === 0) {
+      
+      searchResults.textContent = "No products found. Try another search of change your filters.";
+
+    } else {
+
+      searchResults.textContent = "";
+
+    }
+
+}
+
+
+// Reset filters
+
+function clearFilters() {
+
+  searchInput.value = "";
+
+  productType.value = "all";
+
+  updateCategories();
+
+  productCategory.value = "all";
+
+  filterProducts();
+
+}
+
+// Event Listeners
+
+  if (searchInput && productType && productCategory && resetFilters && searchResults) {
+
+    searchInput.addEventListener("input", filterProducts);
+
+    productType.addEventListener("change", function() {
+
+      updateCategories();
+
+      filterProducts();
+
+    });
+
+    productCategory.addEventListener("change", filterProducts);
+
+    resetFilters.addEventListener("click", clearFilters);
+
+    updateCategories();
+
+    filterProducts();
+
+  }
+
+/* Random order */
+
+const productGrid = document.getElementById("productsGrid");
+
+function shuffleProducts() {
+
+	const productCards = Array.from(
+
+		productGrid.querySelectorAll(".product-card")
+	
+	);
+
+	for(let i = productCards.length - 1; i > 0; i--) {
+
+			let j = Math.floor(Math.random() * (i + 1));
+
+			let temp = productCards[i];
+
+			productCards[i] = productCards[j];
+
+			productCards[j] = temp;
+
+	}
+
+	productCards.forEach(function(product) {
+
+		productGrid.appendChild(product);
+
+	});
+
+}
+
+	if (productGrid) {
+
+		shuffleProducts();
+
+	}
+
+/* Bootstrap Notification */
+
+function showCartToast(name) {
+
+    const toastElement = document.getElementById("cartToast");
+
+    const toastMessage = document.getElementById("toast-message");
+
+    if (toastElement && toastMessage && typeof bootstrap !== "undefined") {
+
+        toastMessage.textContent =
+            name + " has been added to your shopping list.";
+
+        const toast = bootstrap.Toast.getOrCreateInstance(
+            toastElement, {
+                delay: 3000,
+                autohide: true,
+                animation: false
+            }
+        );
+
+        toast.show();
+
+    }
 
 }
