@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html>
+<html lang="en">
 
 <head>
 
@@ -8,13 +8,17 @@
 
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
+	<meta name="description" content="Find the perfect gift for book lovers with Bookazon gift cards and reading subscriptions.">
+
 	<link rel="stylesheet" type="text/css" href="../css/style.css">
 
 	<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+
 	<script src="../js/script.js" defer></script>
 	
-	<title> Gift Cards & Subscriptions - Bookazon</title>
+	<title>Gift Cards &amp; Subscriptions | Bookazon</title>
 
 </head>
 
@@ -88,7 +92,7 @@
 				<img src="../img/Gift_and_Subs/1_Gift_Card.jpg" alt="10 euro book gift card">
 				<h3>€10 Gift Card</h3>
 				<p>A little gift for a great story</p>
-				<button type="button" class="add-to-cart" data-name="10 Gift Card" data-price="10">Choose Gift Card</button>
+				<button type="button" class="add-to-cart" data-name="€10 Gift Card" data-price="10">Choose Gift Card</button>
 
 			</div>	
 
@@ -97,7 +101,7 @@
 				<img src="../img/Gift_and_Subs/2_Gift_Card.png" alt="25 euro book gift card">
 				<h3>€25 Gift Card</h3>
 				<p>Discover your next favourite book</p>
-				<button type="button" class="add-to-cart" data-name="25 Gift Card" data-price="25">Choose Gift Card</button>
+				<button type="button" class="add-to-cart" data-name="€25 Gift Card" data-price="25">Choose Gift Card</button>
 
 			</div>	
 
@@ -106,7 +110,7 @@
 				<img src="../img/Gift_and_Subs/3_Gift_Card.png" alt="50 euro book gift card">
 				<h3>€50 Gift Card</h3>
 				<p>Give someone a world of stories</p>
-				<button type="button" class="add-to-cart" data-name="50 Gift Card" data-price="50">Choose Gift Card</button>
+				<button type="button" class="add-to-cart" data-name="€50 Gift Card" data-price="50">Choose Gift Card</button>
 
 			</div>	
 
@@ -207,7 +211,39 @@
 
 		</footer>
 
+		<div class="bookazon-toast toast" id="cartToast" role="status" aria-live="polite" aria-atomic="true">
+
+    		<div class="toast-header">
+
+        		<i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+
+        		<strong>Bookazon</strong>
+
+        		<button type="button" class="toast-close" data-bs-dismiss="toast" aria-label="Close">
+
+            		<i class="fa-solid fa-xmark" aria-hidden="true"></i>
+
+        		</button>
+
+    		</div>
+
+    		<div class="toast-body">
+
+        		<img id="toast-image" class="toast-product-image" alt="" hidden>
+
+        		<div class="toast-product-info">
+
+            		<strong>Successfully added!</strong>
+
+            		<p id="toast-message"></p>
+
+        		</div>
+
+    		</div>
+
+		</div>
 
 </body>
 
 </html>
+
