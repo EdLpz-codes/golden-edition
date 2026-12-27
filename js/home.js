@@ -1,3 +1,10 @@
+/*
+ * Developed by: Yoon Shwe Sin Linn
+ * Purpose: Homepage interactive functionality
+ */
+
+
+
 // Slide numbers start at zero in JavaScript and at one on the screen.
 const slides = document.querySelectorAll(".slide");
 const slideStatus = document.getElementById("slide-status");
