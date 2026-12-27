@@ -1,3 +1,9 @@
+/*
+ * Developed by: Yoon Shwe Sin Linn
+ * Purpose: Homepage styling and responsive design
+ */
+
+
 /* Loaded after the team stylesheet, and only by index.html. */
 :root {
   --charcoal: #262e29;
